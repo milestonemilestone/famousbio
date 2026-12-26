@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -231,7 +232,7 @@ function render(){
 
  people.innerHTML = "";
 
- filtered.forEach((p,index) => {
+ filtered.forEach(p => {
    const card = document.createElement("article");
    card.className = "person";
 
@@ -239,6 +240,8 @@ function render(){
    img.alt = p.name;
    img.loading = "lazy";
    img.src = "https://placehold.co/500x500/e2e8f0/203653?text=" + encodeURIComponent(p.name);
+
+   const profilePage = p.wiki.toLowerCase().replaceAll("_","-") + ".html";
 
    card.innerHTML = `
      <div class="person-content">
@@ -252,7 +255,7 @@ function render(){
        <p>${p.bio}</p>
        <p><strong>Career:</strong> ${p.career}</p>
        <p><strong>Achievement:</strong> ${p.achievement}</p>
-       <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki)}" target="_blank" rel="noopener noreferrer">Read more on Wikipedia →</a>
+       <a href="${profilePage}">Read Full Biography →</a>
      </div>
    `;
 
@@ -292,3 +295,4 @@ render();
 
 </body>
 </html>
+```
