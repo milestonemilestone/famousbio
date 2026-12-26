@@ -3,67 +3,292 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Famous Bio - Biography of Famous People Around the World</title>
+
+<title>Famous Bio - Famous People Around the World</title>
 <meta name="description" content="Discover biographies, careers, achievements and interesting facts about famous people around the world.">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202938}
-header{background:#14243d;color:white;padding:28px 7%;text-align:center}
-header h1{font-size:36px;margin:0}
-header p{color:#cbd5e1}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
+header{background:#14243d;color:white;padding:35px 15px;text-align:center}
+header h1{font-size:38px;margin:0 0 10px;letter-spacing:2px}
+header p{color:#cbd5e1;margin:0}
 nav{background:#203653;padding:14px;text-align:center}
 nav a{color:white;text-decoration:none;margin:0 12px;font-size:14px}
-main{max-width:1100px;margin:30px auto;padding:0 18px}
-.hero{text-align:center;background:white;padding:35px 20px;border-radius:12px}
-.hero h2{font-size:28px}
-input{width:90%;max-width:500px;padding:14px;border:1px solid #ccc;border-radius:7px;font-size:16px}
-h2.section{margin-top:35px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.category{background:white;padding:25px 15px;border-radius:10px;text-align:center;box-shadow:0 2px 8px #00000010}
-.category h3{margin:8px 0}
-.category p{font-size:13px;color:#667085}
-.welcome{background:white;margin-top:25px;padding:25px;border-radius:10px;line-height:1.7}
-footer{text-align:center;padding:25px;background:#14243d;color:white;margin-top:40px}
-footer a{color:#dbeafe;margin:0 8px}
+main{max-width:1150px;margin:30px auto;padding:0 18px}
+.hero{text-align:center;background:white;padding:35px 15px;border-radius:12px;margin-bottom:30px}
+.hero h2{font-size:29px;margin-top:0}
+.hero p{color:#667085}
+.search{width:90%;max-width:550px;padding:14px;border:1px solid #ccd2dc;border-radius:8px;font-size:16px}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:22px 0}
+.filters button{border:0;background:#e2e8f0;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:bold}
+.filters button.active,.filters button:hover{background:#203653;color:white}
+.section-title{margin:30px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.person{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #00000012;transition:.2s}
+.person:hover{transform:translateY(-4px)}
+.person img{width:100%;height:245px;object-fit:cover;background:#dce3ed}
+.person-content{padding:17px}
+.person h3{margin:0 0 7px;font-size:20px}
+.tag{display:inline-block;background:#e8eef7;color:#23446c;padding:5px 9px;border-radius:5px;font-size:12px;margin-bottom:10px}
+.person p{color:#596579;font-size:14px;line-height:1.6}
+.details{font-size:13px;line-height:1.8;color:#485568}
+.person a{display:inline-block;margin-top:12px;color:#1859a6;text-decoration:none;font-weight:bold;font-size:14px}
+.person a:hover{text-decoration:underline}
+.loading{padding:30px;text-align:center;color:#64748b}
+footer{margin-top:45px;background:#14243d;color:white;text-align:center;padding:28px 15px;line-height:1.8}
+footer a{color:#cbd5e1;margin:0 8px}
+#about{background:white;padding:25px;border-radius:12px;margin-top:35px;line-height:1.8}
+@media(max-width:600px){
+header h1{font-size:30px}
+.person img{height:260px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>FAMOUS BIO</h1>
 <p>Discover the Lives of Famous People Around the World</p>
 </header>
+
 <nav>
 <a href="#">Home</a>
-<a href="#categories">Categories</a>
+<a href="#profiles">Profiles</a>
 <a href="#about">About Us</a>
 </nav>
+
 <main>
+
 <section class="hero">
 <h2>Explore Famous People</h2>
-<p>Discover biographies, careers and achievements of people who inspire the world.</p>
-<input type="search" placeholder="Search famous people...">
+<p>Discover biographies, careers, achievements and interesting facts.</p>
+<input class="search" id="search" type="search" placeholder="Search a famous person...">
 </section>
 
-<h2 class="section" id="categories">Explore Categories</h2>
-<section class="categories">
-<div class="category"><h3>🎬 Actors & Celebrities</h3><p>Famous actors and actresses.</p></div>
-<div class="category"><h3>🎵 Singers & Musicians</h3><p>Popular singers and musicians.</p></div>
-<div class="category"><h3>⚽ Football & Sports</h3><p>Athletes and sports stars.</p></div>
-<div class="category"><h3>📱 YouTubers & Influencers</h3><p>Digital creators and influencers.</p></div>
-<div class="category"><h3>💼 Entrepreneurs</h3><p>Business leaders and founders.</p></div>
+<div class="filters" id="filters">
+<button class="active" data-category="All">All</button>
+<button data-category="Football">Football</button>
+<button data-category="Singer">Singers</button>
+<button data-category="Actor">Actors</button>
+<button data-category="YouTuber">YouTubers</button>
+<button data-category="Entrepreneur">Entrepreneurs</button>
+</div>
+
+<h2 class="section-title" id="profiles">Popular People</h2>
+
+<div class="grid" id="people"></div>
+<div class="loading" id="loading">Loading biographies and photos...</div>
+
+<section id="about">
+<h2>About Famous Bio</h2>
+<p>Famous Bio is an online biography directory featuring well-known personalities from different countries and industries.</p>
+<p>Explore information about their backgrounds, careers, achievements and contributions to the world.</p>
+<p>Our goal is to make biographical information easy to discover and understand.</p>
 </section>
 
-<section class="welcome" id="about">
-<h2>Welcome to Famous Bio</h2>
-<p>Famous Bio is a website dedicated to sharing biographies and interesting information about famous people from around the world. Explore their backgrounds, careers, achievements and life stories.</p>
-<p>Our goal is to make reliable biographical information easy to discover and understand.</p>
-</section>
 </main>
+
 <footer>
+<strong>FAMOUS BIO</strong>
+<p>Discover the People Who Inspire the World.</p>
 <p>© 2026 Famous Bio. All Rights Reserved.</p>
 <a href="#about">About</a>
-<a href="#">Contact</a>
-<a href="#">Privacy Policy</a>
+<a href="mailto:contact@example.com">Contact</a>
+<a href="#about">Privacy Policy</a>
 </footer>
+
+<script>
+const profiles = [
+{
+name:"Cristiano Ronaldo",
+wiki:"Cristiano_Ronaldo",
+category:"Football",
+birth:"February 5, 1985",
+country:"Portugal",
+job:"Professional Footballer",
+bio:"Cristiano Ronaldo is a Portuguese professional footballer widely recognized for his goal-scoring ability, athleticism and achievements in international football.",
+career:"He has played for major clubs including Manchester United, Real Madrid and Juventus, and represented Portugal internationally.",
+achievement:"He has won multiple Ballon d'Or awards and major club and international trophies."
+},
+{
+name:"Lionel Messi",
+wiki:"Lionel_Messi",
+category:"Football",
+birth:"June 24, 1987",
+country:"Argentina",
+job:"Professional Footballer",
+bio:"Lionel Messi is an Argentine footballer known for his dribbling, creativity and exceptional scoring ability.",
+career:"He became a global star at Barcelona before playing for Paris Saint-Germain and Inter Miami.",
+achievement:"He has won multiple Ballon d'Or awards and led Argentina to victory at the 2022 FIFA World Cup."
+},
+{
+name:"Taylor Swift",
+wiki:"Taylor_Swift",
+category:"Singer",
+birth:"December 13, 1989",
+country:"United States",
+job:"Singer and Songwriter",
+bio:"Taylor Swift is an American singer-songwriter known for her storytelling, songwriting and successful musical career.",
+career:"She began her career in country music and later became one of the world's leading pop artists.",
+achievement:"She has received numerous Grammy Awards, including multiple Album of the Year awards."
+},
+{
+name:"Selena Gomez",
+wiki:"Selena_Gomez",
+category:"Singer",
+birth:"July 22, 1992",
+country:"United States",
+job:"Singer, Actress and Producer",
+bio:"Selena Gomez is an American entertainer known for her work in television, film and music.",
+career:"She first became widely known through Disney Channel before developing a successful music and acting career.",
+achievement:"She has received several entertainment awards and founded the beauty brand Rare Beauty."
+},
+{
+name:"Dwayne Johnson",
+wiki:"Dwayne_Johnson",
+category:"Actor",
+birth:"May 2, 1972",
+country:"United States",
+job:"Actor and Former Professional Wrestler",
+bio:"Dwayne Johnson, also known as The Rock, is an American actor and former professional wrestler.",
+career:"He became famous in professional wrestling before moving into Hollywood films and television.",
+achievement:"He has starred in many commercially successful films and become one of Hollywood's most recognizable stars."
+},
+{
+name:"Jackie Chan",
+wiki:"Jackie_Chan",
+category:"Actor",
+birth:"April 7, 1954",
+country:"Hong Kong",
+job:"Actor and Martial Artist",
+bio:"Jackie Chan is a Hong Kong actor, martial artist and filmmaker famous for combining martial arts with physical comedy.",
+career:"He built an international film career through action and comedy movies in Hong Kong and Hollywood.",
+achievement:"He received an honorary Academy Award in recognition of his contributions to cinema."
+},
+{
+name:"MrBeast",
+wiki:"MrBeast",
+category:"YouTuber",
+birth:"May 7, 1998",
+country:"United States",
+job:"YouTuber and Entrepreneur",
+bio:"MrBeast, whose real name is Jimmy Donaldson, is an American internet personality known for large-scale videos and challenges.",
+career:"He built a huge online audience through creative challenges, giveaways and philanthropic projects.",
+achievement:"He became one of the most subscribed individual creators on YouTube."
+},
+{
+name:"Elon Musk",
+wiki:"Elon_Musk",
+category:"Entrepreneur",
+birth:"June 28, 1971",
+country:"South Africa",
+job:"Businessman and Entrepreneur",
+bio:"Elon Musk is a businessman associated with companies working in electric vehicles, space technology and artificial intelligence.",
+career:"He has led or founded companies including Tesla, SpaceX and other technology ventures.",
+achievement:"His companies have played major roles in the development of electric vehicles and commercial spaceflight."
+},
+{
+name:"Beyoncé",
+wiki:"Beyonce",
+category:"Singer",
+birth:"September 4, 1981",
+country:"United States",
+job:"Singer, Songwriter and Performer",
+bio:"Beyoncé is an American singer and performer known for her powerful vocals, music and stage performances.",
+career:"She first gained fame as a member of Destiny's Child before establishing a highly successful solo career.",
+achievement:"She has won numerous Grammy Awards and is one of the most awarded artists in Grammy history."
+},
+{
+name:"Shah Rukh Khan",
+wiki:"Shah_Rukh_Khan",
+category:"Actor",
+birth:"November 2, 1965",
+country:"India",
+job:"Actor and Film Producer",
+bio:"Shah Rukh Khan is an Indian actor widely known as one of the leading stars of Hindi cinema.",
+career:"He rose to fame in Indian television and films before becoming an internationally recognized Bollywood star.",
+achievement:"He has received numerous film awards and is widely known as the King of Bollywood."
+}
+];
+
+const people = document.getElementById("people");
+const loading = document.getElementById("loading");
+const search = document.getElementById("search");
+const filterButtons = document.querySelectorAll("#filters button");
+
+let activeCategory = "All";
+
+function render(){
+ const term = search.value.toLowerCase();
+
+ const filtered = profiles.filter(p =>
+   (activeCategory === "All" || p.category === activeCategory) &&
+   (p.name.toLowerCase().includes(term) ||
+    p.country.toLowerCase().includes(term))
+ );
+
+ people.innerHTML = "";
+
+ filtered.forEach((p,index) => {
+   const card = document.createElement("article");
+   card.className = "person";
+
+   const img = document.createElement("img");
+   img.alt = p.name;
+   img.loading = "lazy";
+   img.src = "https://placehold.co/500x500/e2e8f0/203653?text=" + encodeURIComponent(p.name);
+
+   card.innerHTML = `
+     <div class="person-content">
+       <span class="tag">${p.category}</span>
+       <h3>${p.name}</h3>
+       <div class="details">
+         <strong>Born:</strong> ${p.birth}<br>
+         <strong>Country:</strong> ${p.country}<br>
+         <strong>Occupation:</strong> ${p.job}
+       </div>
+       <p>${p.bio}</p>
+       <p><strong>Career:</strong> ${p.career}</p>
+       <p><strong>Achievement:</strong> ${p.achievement}</p>
+       <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki)}" target="_blank" rel="noopener noreferrer">Read more on Wikipedia →</a>
+     </div>
+   `;
+
+   card.insertBefore(img,card.firstChild);
+   people.appendChild(card);
+
+   fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(p.wiki))
+    .then(response => {
+      if(!response.ok) throw new Error("Image unavailable");
+      return response.json();
+    })
+    .then(data => {
+      if(data.thumbnail && data.thumbnail.source){
+        img.src = data.thumbnail.source;
+      }
+    })
+    .catch(() => {});
+ });
+
+ loading.style.display = filtered.length ? "none" : "block";
+ loading.textContent = filtered.length ? "" : "No profiles found. Try another name.";
+}
+
+search.addEventListener("input",render);
+
+filterButtons.forEach(button => {
+ button.addEventListener("click",()=>{
+   activeCategory = button.dataset.category;
+   filterButtons.forEach(b=>b.classList.remove("active"));
+   button.classList.add("active");
+   render();
+ });
+});
+
+render();
+</script>
+
 </body>
 </html>
